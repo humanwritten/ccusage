@@ -1,7 +1,7 @@
 {
 	"name": "@ccusage/mcp",
 	"type": "module",
-	"version": "17.1.6",
+	"version": "18.0.5",
 	"description": "MCP server implementation for ccusage data",
 	"author": "ryoppippi",
 	"license": "MIT",
@@ -9,7 +9,8 @@
 	"homepage": "https://github.com/ryoppippi/ccusage#readme",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/ryoppippi/ccusage.git"
+		"url": "git+https://github.com/ryoppippi/ccusage.git",
+		"directory": "apps/mcp"
 	},
 	"bugs": {
 		"url": "https://github.com/ryoppippi/ccusage/issues"
@@ -25,8 +26,18 @@
 		"ccusage-mcp": "./src/index.ts"
 	},
 	"files": [
+		"README.md",
 		"dist"
 	],
+	"publishConfig": {
+		"bin": {
+			"ccusage-mcp": "./dist/index.js"
+		},
+		"exports": {
+			".": "./dist/index.js",
+			"./package.json": "./package.json"
+		}
+	},
 	"engines": {
 		"node": ">=20.19.4"
 	},
@@ -60,18 +71,8 @@
 		"eslint": "catalog:lint",
 		"fs-fixture": "catalog:testing",
 		"publint": "catalog:lint",
-		"sort-package-json": "catalog:release",
 		"tsdown": "catalog:build",
 		"vitest": "catalog:testing"
-	},
-	"publishConfig": {
-		"bin": {
-			"ccusage-mcp": "./dist/index.js"
-		},
-		"exports": {
-			".": "./dist/index.js",
-			"./package.json": "./package.json"
-		}
 	},
 	"devEngines": {
 		"runtime": [

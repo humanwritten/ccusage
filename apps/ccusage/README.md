@@ -23,11 +23,23 @@
 
 ### 📊 [ccusage](https://www.npmjs.com/package/ccusage) - Claude Code Usage Analyzer
 
-The main CLI tool for analyzing Claude Code usage from local JSONL files. Track daily, monthly, and session-based usage with beautiful tables and live monitoring.
+The main CLI tool for analyzing Claude Code usage from local JSONL files. Track daily, monthly, and session-based usage with beautiful tables.
 
 ### 🤖 [@ccusage/codex](https://www.npmjs.com/package/@ccusage/codex) - OpenAI Codex Usage Analyzer
 
 Companion tool for analyzing OpenAI Codex usage. Same powerful features as ccusage but tailored for Codex users, including GPT-5 support and 1M token context windows.
+
+### 🚀 [@ccusage/opencode](https://www.npmjs.com/package/@ccusage/opencode) - OpenCode Usage Analyzer
+
+Companion tool for analyzing [OpenCode](https://github.com/opencode-ai/opencode) usage. Track token usage and costs from OpenCode sessions with the same reporting capabilities as ccusage.
+
+### 🥧 [@ccusage/pi](https://www.npmjs.com/package/@ccusage/pi) - Pi-agent Usage Analyzer
+
+Companion tool for analyzing [pi-agent](https://github.com/badlogic/pi-mono) session usage. Track token usage and costs from your pi-agent sessions with daily, monthly, and session-based reports.
+
+### ⚡ [@ccusage/amp](https://www.npmjs.com/package/@ccusage/amp) - Amp Usage Analyzer
+
+Companion tool for analyzing [Amp](https://ampcode.com/) session usage. Track token usage, costs, and credits from your Amp CLI sessions with daily, monthly, and session-based reports.
 
 ### 🔌 [@ccusage/mcp](https://www.npmjs.com/package/@ccusage/mcp) - MCP Server Integration
 
@@ -56,35 +68,13 @@ deno run -E -R=$HOME/.claude/projects/ -S=homedir -N='raw.githubusercontent.com:
 
 ### Related Tools
 
-#### Codex CLI
-
-Analyze OpenAI Codex usage with our companion tool [@ccusage/codex](https://www.npmjs.com/package/@ccusage/codex):
-
 ```bash
-# Recommended - always include @latest
-npx @ccusage/codex@latest
-bunx @ccusage/codex@latest  # ⚠️ MUST include @latest with bunx
-
-# Alternative package runners
-pnpm dlx @ccusage/codex
-pnpx @ccusage/codex
-
-# Using deno (with security flags)
-deno run -E -R=$HOME/.codex/ -S=homedir -N='raw.githubusercontent.com:443' npm:@ccusage/codex@latest
+npx @ccusage/codex@latest       # OpenAI Codex usage tracking
+npx @ccusage/opencode@latest    # OpenCode usage tracking
+npx @ccusage/pi@latest          # Pi-agent usage tracking
+npx @ccusage/amp@latest         # Amp usage tracking
+npx @ccusage/mcp@latest         # MCP Server
 ```
-
-> ⚠️ **Critical for bunx users**: Bun 1.2.x's bunx prioritizes binaries matching the package name suffix when given a scoped package. For `@ccusage/codex`, it looks for a `codex` binary in PATH first. If you have an existing `codex` command installed (e.g., GitHub Copilot's codex), that will be executed instead. **Always use `bunx @ccusage/codex@latest` with the version tag** to force bunx to fetch and run the correct package.
-
-#### MCP Server
-
-Integrate ccusage with Claude Desktop using [@ccusage/mcp](https://www.npmjs.com/package/@ccusage/mcp):
-
-```bash
-# Start MCP server for Claude Desktop integration
-npx @ccusage/mcp@latest --type http --port 8080
-```
-
-This enables real-time usage tracking and analysis directly within Claude Desktop conversations.
 
 ## Usage
 
@@ -96,9 +86,6 @@ npx ccusage monthly  # Monthly aggregated report
 npx ccusage session  # Usage by conversation session
 npx ccusage blocks   # 5-hour billing windows
 npx ccusage statusline  # Compact status line for hooks (Beta)
-
-# Live monitoring
-npx ccusage blocks --live  # Real-time usage dashboard
 
 # Filters and options
 npx ccusage daily --since 20250525 --until 20250530
@@ -123,7 +110,6 @@ npx ccusage monthly --compact  # Compact monthly report
 - 📅 **Monthly Report**: View token usage and costs aggregated by month
 - 💬 **Session Report**: View usage grouped by conversation sessions
 - ⏰ **5-Hour Blocks Report**: Track usage within Claude's billing windows with active block monitoring
-- 📈 **Live Monitoring**: Real-time dashboard showing active session progress, token burn rate, and cost projections with `blocks --live`
 - 🚀 **Statusline Integration**: Compact usage display for Claude Code status bar hooks (Beta)
 - 🤖 **Model Tracking**: See which Claude models you're using (Opus, Sonnet, etc.)
 - 📊 **Model Breakdown**: View per-model cost breakdown with `--breakdown` flag
@@ -147,6 +133,26 @@ npx ccusage monthly --compact  # Compact monthly report
 ## Documentation
 
 Full documentation is available at **[ccusage.com](https://ccusage.com/)**
+
+## Development Setup
+
+### Using Nix (Recommended for Contributors)
+
+For contributors and developers working on ccusage, we provide a Nix flake-based development environment:
+
+```bash
+# Clone the repository
+git clone https://github.com/ryoppippi/ccusage.git
+cd ccusage
+
+# Allow direnv (automatically loads Nix environment)
+direnv allow
+
+# Or manually enter the development shell
+nix develop
+```
+
+This ensures consistent tooling versions across all contributors and CI systems. The development environment is defined in `flake.nix` and automatically activated via direnv when entering the project directory.
 
 ## Sponsors
 

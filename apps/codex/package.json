@@ -1,7 +1,7 @@
 {
 	"name": "@ccusage/codex",
 	"type": "module",
-	"version": "17.1.6",
+	"version": "18.0.5",
 	"description": "Usage analysis tool for OpenAI Codex sessions",
 	"author": "ryoppippi",
 	"license": "MIT",
@@ -9,18 +9,25 @@
 	"homepage": "https://github.com/ryoppippi/ccusage#readme",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/ryoppippi/ccusage.git"
+		"url": "git+https://github.com/ryoppippi/ccusage.git",
+		"directory": "apps/codex"
 	},
 	"bugs": {
 		"url": "https://github.com/ryoppippi/ccusage/issues"
 	},
 	"main": "./dist/index.js",
+	"module": "./dist/index.js",
 	"bin": {
 		"ccusage-codex": "./src/index.ts"
 	},
 	"files": [
 		"dist"
 	],
+	"publishConfig": {
+		"bin": {
+			"ccusage-codex": "./dist/index.js"
+		}
+	},
 	"engines": {
 		"node": ">=20.19.4"
 	},
@@ -46,18 +53,12 @@
 		"fs-fixture": "catalog:testing",
 		"gunshi": "catalog:runtime",
 		"picocolors": "catalog:runtime",
-		"sort-package-json": "catalog:release",
 		"tinyglobby": "catalog:runtime",
 		"tsdown": "catalog:build",
 		"unplugin-macros": "catalog:build",
 		"unplugin-unused": "catalog:build",
 		"valibot": "catalog:runtime",
 		"vitest": "catalog:testing"
-	},
-	"publishConfig": {
-		"bin": {
-			"ccusage-codex": "./dist/index.js"
-		}
 	},
 	"devEngines": {
 		"runtime": [

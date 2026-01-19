@@ -1,47 +1,48 @@
 {
 	"name": "ccusage-monorepo",
 	"type": "module",
-	"version": "17.1.6",
+	"version": "18.0.5",
 	"private": true,
 	"workspaces": [
 		"apps/*",
 		"docs"
 	],
-	"packageManager": "pnpm@10.16.1",
+	"packageManager": "pnpm@10.24.0",
 	"scripts": {
 		"build": "pnpm run --filter '*' build",
 		"docs:dev": "pnpm run --filter docs dev",
 		"format": "pnpm --aggregate-output /^format:/",
+		"format:oxfmt": "oxfmt --write .",
 		"format:root": "pnpm run lint:root --fix",
 		"format:submodules": "pnpm --parallel -r --aggregate-output /^format/",
 		"preinstall": "npx only-allow pnpm",
 		"lint": "pnpm --no-bail --aggregate-output /^lint:/",
+		"lint:oxfmt": "oxfmt --check .",
 		"lint:root": "eslint --cache eslint.config.js .",
 		"lint:submodules": "pnpm --parallel -r --no-bail /^lint/",
 		"prepare": "pnpm run /^prepare:/",
 		"prepare:git": "git config --local core.hooksPath .githooks",
 		"prerelease": "pnpm run --filter '*' prerelease",
 		"release": "pnpm bumpp -r",
+		"postrelease": "git checkout ./**/package.json package.json",
 		"test": "pnpm run --filter '*' test",
 		"typecheck": "pnpm run --filter '*' typecheck"
 	},
 	"devDependencies": {
-		"@mizchi/lsmcp": "catalog:mcp",
-		"@praha/byethrow-mcp": "catalog:mcp",
+		"@gunshi/docs": "catalog:llm-docs",
+		"@praha/byethrow-docs": "catalog:llm-docs",
 		"@ryoppippi/eslint-config": "catalog:lint",
 		"@typescript/native-preview": "catalog:types",
 		"bumpp": "catalog:release",
+		"changelogithub": "catalog:release",
 		"eslint": "catalog:lint",
 		"lint-staged": "catalog:release",
-		"sitemcp": "catalog:mcp",
-		"sort-package-json": "catalog:release"
+		"oxfmt": "catalog:lint",
+		"pkg-pr-new": "catalog:release"
 	},
 	"lint-staged": {
 		"*": [
 			"pnpm run format"
-		],
-		"./**/package.json": [
-			"sort-package-json"
 		]
 	},
 	"devEngines": {

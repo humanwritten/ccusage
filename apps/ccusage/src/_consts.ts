@@ -80,36 +80,9 @@ export const USAGE_DATA_GLOB_PATTERN = '**/*.jsonl';
 export const MCP_DEFAULT_PORT = 8080;
 
 /**
- * Default refresh interval in seconds for live monitoring mode
- * Used in blocks command for real-time updates
+ * Default refresh interval in seconds for statusline cache expiry
  */
 export const DEFAULT_REFRESH_INTERVAL_SECONDS = 1;
-
-/**
- * Minimum refresh interval in seconds for live monitoring mode
- * Prevents too-frequent updates that could impact performance
- */
-export const MIN_REFRESH_INTERVAL_SECONDS = 1;
-
-/**
- * Maximum refresh interval in seconds for live monitoring mode
- * Prevents too-slow updates that reduce monitoring effectiveness
- */
-export const MAX_REFRESH_INTERVAL_SECONDS = 60;
-
-/**
- * Frame rate limit for live monitoring (16ms = ~60fps)
- * Prevents terminal flickering and excessive CPU usage during rapid updates
- */
-export const MIN_RENDER_INTERVAL_MS = 16;
-
-/**
- * Burn rate thresholds for indicator display (tokens per minute)
- */
-export const BURN_RATE_THRESHOLDS = {
-	HIGH: 1000,
-	MODERATE: 500,
-} as const;
 
 /**
  * Context usage percentage thresholds for color coding
@@ -123,12 +96,20 @@ export const DEFAULT_CONTEXT_USAGE_THRESHOLDS = {
 /**
  * Days of the week for weekly aggregation
  */
-export const WEEK_DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'] as const;
+export const WEEK_DAYS = [
+	'sunday',
+	'monday',
+	'tuesday',
+	'wednesday',
+	'thursday',
+	'friday',
+	'saturday',
+] as const;
 
 /**
  * Week day names type
  */
-export type WeekDay = typeof WEEK_DAYS[number];
+export type WeekDay = (typeof WEEK_DAYS)[number];
 
 /**
  * Day of week as number (0 = Sunday, 1 = Monday, ..., 6 = Saturday)

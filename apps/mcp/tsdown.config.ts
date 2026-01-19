@@ -8,6 +8,7 @@ export default defineConfig({
 	sourcemap: false,
 	minify: 'dce-only',
 	treeshake: true,
+	fixedExtension: false,
 	dts: {
 		tsgo: true,
 	},
@@ -20,5 +21,4 @@ export default defineConfig({
 	define: {
 		'import.meta.vitest': 'undefined',
 	},
-	onSuccess: 'sort-package-json',
 });

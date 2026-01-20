@@ -2,11 +2,13 @@ import process from 'node:process';
 import { cli } from 'gunshi';
 import { description, name, version } from '../package.json';
 import { dailyCommand } from './commands/daily.ts';
+import { hourlyCommand } from './commands/hourly.ts';
 import { monthlyCommand } from './commands/monthly.ts';
 import { sessionCommand } from './commands/session.ts';
 
 const subCommands = new Map([
 	['daily', dailyCommand],
+	['hourly', hourlyCommand],
 	['monthly', monthlyCommand],
 	['session', sessionCommand],
 ]);

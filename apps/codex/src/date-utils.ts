@@ -24,6 +24,26 @@ export function toDateKey(timestamp: string, timezone?: string): string {
 	return formatter.format(date);
 }
 
+export function toHourKey(timestamp: string, timezone?: string): string {
+	const tz = safeTimeZone(timezone);
+	const date = new Date(timestamp);
+	const formatter = new Intl.DateTimeFormat('en-CA', {
+		year: 'numeric',
+		month: '2-digit',
+		day: '2-digit',
+		hour: '2-digit',
+		hour12: false,
+		timeZone: tz,
+	});
+
+	const parts = formatter.formatToParts(date);
+	const year = parts.find(p => p.type === 'year')?.value ?? '';
+	const month = parts.find(p => p.type === 'month')?.value ?? '';
+	const day = parts.find(p => p.type === 'day')?.value ?? '';
+	const hour = parts.find(p => p.type === 'hour')?.value ?? '00';
+	return `${year}-${month}-${day} ${hour}:00`;
+}
+
 export function normalizeFilterDate(value?: string): string | undefined {
 	if (value == null) {
 		return undefined;

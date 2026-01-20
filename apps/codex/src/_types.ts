@@ -39,6 +39,13 @@ export type SessionUsageSummary = {
 	models: Map<string, ModelUsage>;
 } & TokenUsageDelta;
 
+export type HourlyUsageSummary = {
+	hour: string;
+	firstTimestamp: string;
+	costUSD: number;
+	models: Map<string, ModelUsage>;
+} & TokenUsageDelta;
+
 export type ModelPricing = {
 	inputCostPerMToken: number;
 	cachedInputCostPerMToken: number;
@@ -81,6 +88,17 @@ export type SessionReportRow = {
 	lastActivity: string;
 	sessionFile: string;
 	directory: string;
+	inputTokens: number;
+	cachedInputTokens: number;
+	outputTokens: number;
+	reasoningOutputTokens: number;
+	totalTokens: number;
+	costUSD: number;
+	models: Record<string, ModelUsage>;
+};
+
+export type HourlyReportRow = {
+	hour: string;
 	inputTokens: number;
 	cachedInputTokens: number;
 	outputTokens: number;

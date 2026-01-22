@@ -2,8 +2,8 @@ name: Sync Fork with Upstream
 
 on:
   schedule:
-    # Run bi-weekly (every other Monday at 2 AM UTC)
-    - cron: '0 2 */14 * 1'
+    # Run weekly on Fridays at 2 AM UTC
+    - cron: '0 2 * * 5'
   workflow_dispatch: # Allow manual trigger
 
 jobs:
